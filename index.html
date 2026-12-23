@@ -1,434 +1,61 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#16181d">
 <title>جسر — ترجمة الفيديو</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Space+Mono:wght@400;700&display=swap');
-
-  :root{
-    --ink:#16181d;
-    --paper:#eae6dd;
-    --gold:#b8873a;
-    --panel:#1c1f26;
-    --line:#2a2d34;
-    --muted:#7d8290;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;min-height:100%;}
-  body{
-    background:var(--ink);
-    color:var(--paper);
-    font-family:'Space Mono',monospace;
-    display:flex;
-    flex-direction:column;
-    min-height:100vh;
-  }
-
-  header{
-    padding:28px clamp(16px,5vw,48px) 10px;
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    border-bottom:1px solid var(--line);
-  }
-  .brand{ font-family:'Amiri',serif; font-size:clamp(22px,4vw,30px); }
-  .brand b{ color:var(--gold); font-weight:700; }
-  .tagline{ font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; }
-
-  main{
-    flex:1;
-    max-width:900px;
-    width:100%;
-    margin:0 auto;
-    padding:clamp(20px,4vw,40px);
-    display:flex;
-    flex-direction:column;
-    gap:20px;
-  }
-
-  .dropzone{
-    border:1.5px dashed var(--line);
-    border-radius:4px;
-    padding:32px;
-    text-align:center;
-    cursor:pointer;
-    transition:border-color .15s ease, background .15s ease;
-    color:var(--muted);
-  }
-  .dropzone:hover, .dropzone.drag{ border-color:var(--gold); background:rgba(184,135,58,0.06); color:var(--paper); }
-  .dropzone input{ display:none; }
-  .dropzone .hint{ font-size:11px; margin-top:6px; }
-
-  .video-wrap{
-    position:relative;
-    background:#000;
-    border-radius:4px;
-    overflow:hidden;
-    display:none;
-  }
-  .video-wrap.show{ display:block; }
-  video{ width:100%; display:block; max-height:480px; }
-
-  .caption-overlay{
-    position:absolute;
-    left:5%; right:5%;
-    bottom:6%;
-    text-align:center;
-    pointer-events:none;
-  }
-  .caption-overlay span{
-    background:rgba(0,0,0,0.72);
-    color:#fff;
-    font-family:'Amiri',serif;
-    font-size:clamp(18px,3vw,26px);
-    padding:6px 16px;
-    border-radius:3px;
-    box-decoration-break:clone;
-    -webkit-box-decoration-break:clone;
-    line-height:1.7;
-  }
-
-  .controls{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    align-items:center;
-  }
-  button{
-    font-family:'Space Mono',monospace;
-    background:var(--gold);
-    color:var(--ink);
-    border:none;
-    padding:12px 22px;
-    border-radius:3px;
-    font-size:14px;
-    font-weight:700;
-    cursor:pointer;
-    letter-spacing:0.5px;
-  }
-  button:disabled{ background:#4a4d55; color:#8a8d94; cursor:not-allowed; }
-  button.secondary{ background:transparent; color:var(--gold); border:1px solid var(--gold); }
-  button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-
-  .status-panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:4px;
-    padding:16px 20px;
-    font-size:13px;
-    display:none;
-  }
-  .status-panel.show{ display:block; }
-  .status-line{ color:var(--muted); margin-bottom:8px; display:flex; justify-content:space-between; }
-  .status-line b{ color:var(--paper); font-weight:400; }
-  .progress-track{
-    height:6px; background:#2a2d34; border-radius:3px; overflow:hidden;
-  }
-  .progress-fill{
-    height:100%; background:var(--gold); width:0%; transition:width .2s ease;
-  }
-
-  .transcript{
-    display:none;
-    flex-direction:column;
-    gap:0;
-    max-height:280px;
-    overflow-y:auto;
-    border:1px solid var(--line);
-    border-radius:4px;
-  }
-  .transcript.show{ display:flex; }
-  .cue{
-    padding:12px 16px;
-    border-bottom:1px solid var(--line);
-    cursor:pointer;
-  }
-  .cue:hover{ background:rgba(184,135,58,0.08); }
-  .cue:last-child{ border-bottom:none; }
-  .cue .time{ font-size:10px; color:var(--muted); direction:ltr; display:block; text-align:left; }
-  .cue .ar{ font-family:'Amiri',serif; font-size:19px; direction:rtl; margin-top:4px; }
-  .cue .orig{ font-size:12px; color:var(--muted); margin-top:2px; }
-  .cue.active{ background:rgba(184,135,58,0.15); border-inline-start:3px solid var(--gold); }
-
-  footer{
-    text-align:center; padding:14px; font-size:11px; color:var(--muted);
-    border-top:1px solid var(--line);
-  }
-  footer a{ color:var(--gold); text-decoration:none; }
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Space+Mono:wght@400;700&display=swap');
+:root{--ink:#16181d;--paper:#eae6dd;--gold:#b8873a;--panel:#1c1f26;--line:#2a2d34;--muted:#9a9eaa;--red:#e47b6f}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:'Space Mono',monospace}body{display:flex;flex-direction:column;min-height:100vh}
+header{padding:24px clamp(16px,5vw,48px) 12px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:30px 'Amiri',serif}.brand b{color:var(--gold)}.tagline{font-size:10px;color:var(--muted);letter-spacing:1px}
+main{flex:1;max-width:900px;width:100%;margin:0 auto;padding:clamp(18px,4vw,40px);display:flex;flex-direction:column;gap:18px}.intro h1{font:28px 'Amiri',serif;margin:0 0 4px}.intro p{font:18px/1.8 'Amiri',serif;color:var(--muted);margin:0}.dropzone{border:1.5px dashed var(--line);border-radius:6px;padding:30px 18px;text-align:center;cursor:pointer;color:var(--muted);transition:.15s}.dropzone:hover,.dropzone.drag{border-color:var(--gold);background:rgba(184,135,58,.06);color:var(--paper)}.dropzone input{display:none}.hint{font-size:11px;margin-top:7px;line-height:1.7}.notice{border-inline-start:3px solid var(--gold);background:rgba(184,135,58,.07);padding:11px 14px;color:var(--muted);font:15px/1.8 'Amiri',serif;border-radius:3px}
+.video-wrap{position:relative;background:#000;border-radius:5px;overflow:hidden;display:none}.video-wrap.show{display:block}video{width:100%;display:block;max-height:480px}.caption-overlay{position:absolute;left:5%;right:5%;bottom:6%;text-align:center;pointer-events:none}.caption-overlay span{background:rgba(0,0,0,.76);color:#fff;font:clamp(18px,3vw,26px)/1.7 'Amiri',serif;padding:6px 16px;border-radius:3px}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{font-family:inherit;background:var(--gold);color:var(--ink);border:0;padding:12px 20px;border-radius:4px;font-size:14px;font-weight:700;cursor:pointer}button:disabled{background:#4a4d55;color:#999;cursor:not-allowed}button.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.status-panel{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:15px 17px;font-size:13px;display:none}.status-panel.show{display:block}.status-line{color:var(--muted);margin-bottom:9px;display:flex;justify-content:space-between;gap:8px}.status-line b{color:var(--paper);font-weight:400}.progress-track{height:6px;background:#2a2d34;border-radius:4px;overflow:hidden}.progress-fill{height:100%;background:var(--gold);width:0%;transition:width .25s}.transcript{display:none;flex-direction:column;max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:5px}.transcript.show{display:flex}.cue{padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}.cue:hover{background:rgba(184,135,58,.08)}.cue:last-child{border:0}.cue .time{font-size:10px;color:var(--muted);direction:ltr;display:block;text-align:left}.cue .ar{font:19px 'Amiri',serif;margin-top:4px}.cue .orig{font-size:12px;color:var(--muted);margin-top:2px;direction:auto}.cue.active{background:rgba(184,135,58,.15);border-inline-start:3px solid var(--gold)}footer{text-align:center;padding:14px;font-size:10px;color:var(--muted);border-top:1px solid var(--line)}
+.gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(10,11,14,.97)}.gate.hidden{display:none}.gate-card{width:min(100%,410px);padding:28px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 18px 70px #0008}.gate-card h2{font:28px 'Amiri',serif;margin:0 0 6px}.gate-card p{font:16px/1.7 'Amiri',serif;color:var(--muted);margin:0 0 16px}.gate-card label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.gate-card input{width:100%;background:#101217;border:1px solid var(--line);border-radius:4px;color:var(--paper);padding:12px;font:16px 'Space Mono',monospace;direction:ltr}.gate-card button{width:100%;margin-top:12px}.gate-error{min-height:20px;color:var(--red);font-size:12px;margin-top:10px}
+@media(max-width:520px){header{padding-top:15px}.tagline{font-size:9px}.dropzone{padding:24px 14px}.controls button{flex:1}}
 </style>
 </head>
 <body>
-
-<header dir="ltr">
-  <div class="brand"><b>جسر</b> · Video</div>
-  <div class="tagline">Auto captions · Whisper in-browser</div>
-</header>
-
+<div class="gate" id="loginGate"><form class="gate-card" id="loginForm"><h2><span style="color:var(--gold)">جسر</span> — دخول</h2><p>أدخل كلمة المرور لفتح صفحة ترجمة الفيديو.</p><label for="passwordInput">كلمة المرور</label><input id="passwordInput" type="password" autocomplete="current-password" required maxlength="256"><button id="loginBtn" type="submit">دخول</button><div class="gate-error" id="loginError" role="status"></div></form></div>
+<header><div class="brand"><b>جسر</b> · فيديو</div><div class="tagline">تفريغ محلي · ترجمة DeepSeek</div></header>
 <main>
-  <label class="dropzone" id="dropzone">
-    <input type="file" id="fileInput" accept="video/*">
-    <div id="dropzoneText">اسحب ملف فيديو هنا أو اضغط للاختيار</div>
-    <div class="hint">كل المعالجة تتم داخل متصفحك — لا يُرفع أي ملف لأي سيرفر</div>
-    <div class="hint">الحد الأقصى لحجم الملف 150 ميقابايت — الفيديوهات الطويلة تستغرق وقتاً أطول في المعالجة</div>
-  </label>
-
-  <div class="video-wrap" id="videoWrap">
-    <video id="videoEl" controls></video>
-    <div class="caption-overlay" id="captionOverlay"></div>
-  </div>
-
-  <div class="controls">
-    <button id="runBtn" disabled>استخراج الكلام وترجمته</button>
-    <button id="downloadBtn" class="secondary" style="display:none;">تنزيل الترجمة (VTT)</button>
-  </div>
-
-  <div class="status-panel" id="statusPanel">
-    <div class="status-line"><span id="statusText">جاهز</span><b id="statusPct"></b></div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  </div>
-
+  <div class="intro"><h1>ترجم مقطعك إلى العربية</h1><p>التفريغ يتم على جهازك، ثم يرسل الموقع نص المقاطع فقط إلى DeepSeek عبر Worker محمي.</p></div>
+  <label class="dropzone" id="dropzone"><input type="file" id="fileInput" accept="video/*"><div id="dropzoneText">اسحب ملف فيديو هنا أو اضغط للاختيار</div><div class="hint">الحد الأقصى لحجم الملف 150 ميقابايت.</div><div class="hint">الفيديو لا يُرفع إلى الخادم؛ أبقِ الصفحة مفتوحة حتى ينتهي التفريغ والترجمة.</div></label>
+  <div class="video-wrap" id="videoWrap"><video id="videoEl" controls></video><div class="caption-overlay" id="captionOverlay"></div></div>
+  <div class="controls"><button id="runBtn" disabled>استخراج الكلام وترجمته</button><button id="downloadBtn" class="secondary" style="display:none">تنزيل الترجمة (VTT)</button></div>
+  <div class="status-panel" id="statusPanel"><div class="status-line"><span id="statusText">جاهز</span><b id="statusPct"></b></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
   <div class="transcript" id="transcript"></div>
 </main>
-
-<footer>
-  Whisper (Xenova/whisper-tiny.en) يعمل محلياً عبر transformers.js · ترجمة النص عبر MyMemory API
-</footer>
-
+<footer>التفريغ عبر Whisper في المتصفح · الترجمة عبر DeepSeek Worker · لا يظهر مفتاح API في الصفحة</footer>
 <script type="module">
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
 env.allowLocalModels = false;
-
-const dropzone = document.getElementById('dropzone');
-const dropzoneText = document.getElementById('dropzoneText');
-const fileInput = document.getElementById('fileInput');
-const videoWrap = document.getElementById('videoWrap');
-const videoEl = document.getElementById('videoEl');
-const captionOverlay = document.getElementById('captionOverlay');
-const runBtn = document.getElementById('runBtn');
-const downloadBtn = document.getElementById('downloadBtn');
-const statusPanel = document.getElementById('statusPanel');
-const statusText = document.getElementById('statusText');
-const statusPct = document.getElementById('statusPct');
-const progressFill = document.getElementById('progressFill');
-const transcriptEl = document.getElementById('transcript');
-
-let currentFile = null;
-let cues = []; // {start, end, orig, ar}
-const MAX_FILE_SIZE_BYTES = 150 * 1024 * 1024; // 150 ميقابايت
-
-function setStatus(text, pct){
-  statusPanel.classList.add('show');
-  statusText.textContent = text;
-  if(pct !== undefined){
-    statusPct.textContent = Math.round(pct) + '%';
-    progressFill.style.width = Math.min(100, pct) + '%';
-  } else {
-    statusPct.textContent = '';
-  }
-}
-
-// يعرض عدّاد ثوانٍ حي أثناء أي خطوة تستغرق وقتاً بدون تقدّم حقيقي (فك الصوت، كل جزء من التفريغ)
-// حتى لا تبدو الواجهة متجمدة على الجوال إذا طالت المعالجة. استدعِ الدالة المُرجعة لإيقافه.
-function startElapsedTimer(label, pct){
-  setStatus(label, pct);
-  const t0 = Date.now();
-  const id = setInterval(() => {
-    const secs = Math.floor((Date.now() - t0) / 1000);
-    setStatus(label + ' — ' + secs + ' ثانية', pct);
-  }, 1000);
-  return () => clearInterval(id);
-}
-
-fileInput.addEventListener('change', (e) => {
-  if(e.target.files && e.target.files[0]) loadFile(e.target.files[0]);
-});
-['dragover','dragenter'].forEach(ev => dropzone.addEventListener(ev, (e) => {
-  e.preventDefault(); dropzone.classList.add('drag');
-}));
-['dragleave','drop'].forEach(ev => dropzone.addEventListener(ev, (e) => {
-  e.preventDefault(); dropzone.classList.remove('drag');
-}));
-dropzone.addEventListener('drop', (e) => {
-  if(e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
-});
-
-function loadFile(file){
-  if(file.size > MAX_FILE_SIZE_BYTES){
-    setStatus('حجم الملف (' + (file.size/(1024*1024)).toFixed(1) + ' ميقابايت) يتجاوز الحد الأقصى المسموح به وهو 150 ميقابايت. رجاءً اختر ملفاً أصغر.', undefined);
-    fileInput.value = '';
-    return;
-  }
-  currentFile = file;
-  videoEl.src = URL.createObjectURL(file);
-  videoWrap.classList.add('show');
-  dropzoneText.textContent = file.name;
-  runBtn.disabled = false;
-  cues = [];
-  transcriptEl.classList.remove('show');
-  transcriptEl.innerHTML = '';
-  downloadBtn.style.display = 'none';
-
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if(isMobile && file.size > 30 * 1024 * 1024){
-    setStatus('ملاحظة: خلّي شاشة الجوال شغّالة والمتصفح بالواجهة الأمامية طول وقت المعالجة (لا تقفلها ولا تبدّل تطبيق)، والملفات الطويلة تاخذ وقتاً أطول على الجوال.', undefined);
-  }
-}
-
-videoEl.addEventListener('timeupdate', () => {
-  const t = videoEl.currentTime;
-  const cue = cues.find(c => t >= c.start && t <= c.end);
-  captionOverlay.innerHTML = (cue && cue.ar) ? `<span>${cue.ar}</span>` : '';
-  document.querySelectorAll('.cue').forEach(el => el.classList.remove('active'));
-  if(cue){
-    const idx = cues.indexOf(cue);
-    const el = document.getElementById('cue-' + idx);
-    if(el) el.classList.add('active');
-  }
-});
-
-async function extractAudio16k(file){
-  const arrayBuffer = await file.arrayBuffer();
-  const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const audioBuffer = await decodeCtx.decodeAudioData(arrayBuffer);
-  const offlineCtx = new OfflineAudioContext(1, Math.ceil(audioBuffer.duration * 16000), 16000);
-  const source = offlineCtx.createBufferSource();
-  source.buffer = audioBuffer;
-  source.connect(offlineCtx.destination);
-  source.start();
-  const rendered = await offlineCtx.startRendering();
-  return rendered.getChannelData(0);
-}
-
-async function translateChunk(text){
-  if(!text || !text.trim()) return '';
-  try{
-    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=en|ar';
-    const res = await fetch(url);
-    const data = await res.json();
-    return (data && data.responseData && data.responseData.translatedText) ? data.responseData.translatedText : '';
-  } catch(err){
-    return '';
-  }
-}
-
-function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
-
-function renderTranscript(){
-  transcriptEl.innerHTML = '';
-  transcriptEl.classList.add('show');
-  cues.forEach((c, i) => {
-    const div = document.createElement('div');
-    div.className = 'cue';
-    div.id = 'cue-' + i;
-    div.innerHTML = `<span class="time">${c.start.toFixed(1)}s → ${c.end.toFixed(1)}s</span>
-      <div class="ar">${c.ar || '...'}</div>
-      <div class="orig">${c.orig}</div>`;
-    div.addEventListener('click', () => { videoEl.currentTime = c.start; videoEl.play(); });
-    transcriptEl.appendChild(div);
-  });
-}
-
-function toVTT(){
-  const fmt = (s) => {
-    const h = String(Math.floor(s/3600)).padStart(2,'0');
-    const m = String(Math.floor((s%3600)/60)).padStart(2,'0');
-    const sec = (s%60).toFixed(3).padStart(6,'0');
-    return `${h}:${m}:${sec}`;
-  };
-  let out = 'WEBVTT\n\n';
-  cues.forEach((c,i) => {
-    out += `${i+1}\n${fmt(c.start)} --> ${fmt(c.end)}\n${c.ar || c.orig}\n\n`;
-  });
-  return out;
-}
-
-downloadBtn.addEventListener('click', () => {
-  const blob = new Blob([toVTT()], {type:'text/vtt'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'arabic-subtitles.vtt';
-  a.click();
-});
-
-runBtn.addEventListener('click', async () => {
-  if(!currentFile) return;
-  runBtn.disabled = true;
-  downloadBtn.style.display = 'none';
-  cues = [];
-
-  try{
-    setStatus('جاري تحميل نموذج التعرف على الكلام (أول مرة فقط)...', 0);
-    const transcriber = await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
-      progress_callback: (data) => {
-        if(data.status === 'progress' && data.total){
-          setStatus('تحميل النموذج: ' + (data.file || ''), (data.loaded / data.total) * 100);
-        }
-      }
-    });
-
-    let stopTimer = startElapsedTimer('جاري استخراج الصوت من الفيديو', 0);
-    const audioData = await extractAudio16k(currentFile);
-    stopTimer();
-
-    // نفرّغ الصوت على أجزاء قصيرة (20 ثانية) بدل استدعاء واحد طويل على كامل الفيديو،
-    // عشان تتحدث الشاشة بعد كل جزء وما توحي إنها متجمدة لو طوّل الفيديو أو كان الجهاز جوال بطيء
-    const CHUNK_SECONDS = 20;
-    const SAMPLE_RATE = 16000;
-    const chunkSamples = CHUNK_SECONDS * SAMPLE_RATE;
-    const totalSamples = audioData.length;
-    const numChunks = Math.max(1, Math.ceil(totalSamples / chunkSamples));
-
-    const segments = [];
-    for(let i=0; i<numChunks; i++){
-      const startSample = i * chunkSamples;
-      const endSample = Math.min(startSample + chunkSamples, totalSamples);
-      const chunkAudio = audioData.subarray(startSample, endSample);
-      const offsetSeconds = startSample / SAMPLE_RATE;
-      const label = 'جاري تفريغ الكلام (الجزء ' + (i+1) + ' من ' + numChunks + ')';
-
-      const stopChunkTimer = startElapsedTimer(label, (i/numChunks)*100);
-      let chunkOutput;
-      try{
-        chunkOutput = await transcriber(chunkAudio, { return_timestamps: true });
-      } finally {
-        stopChunkTimer();
-      }
-      setStatus(label, ((i+1)/numChunks)*100);
-
-      const pieces = (chunkOutput.chunks && chunkOutput.chunks.length) ? chunkOutput.chunks : [
-        { text: chunkOutput.text, timestamp: [0, (endSample-startSample)/SAMPLE_RATE] }
-      ];
-      pieces.forEach(p => {
-        const text = (p.text || '').trim();
-        if(!text) return;
-        const start = (p.timestamp[0] ?? 0) + offsetSeconds;
-        const end = (p.timestamp[1] ?? ((p.timestamp[0] ?? 0) + 4)) + offsetSeconds;
-        segments.push({ start, end, text });
-      });
-    }
-
-    setStatus('جاري ترجمة الجمل إلى العربية...', 0);
-    for(let i=0; i<segments.length; i++){
-      const seg = segments[i];
-      const ar = await translateChunk(seg.text);
-      cues.push({ start: seg.start, end: seg.end, orig: seg.text, ar });
-      setStatus('جاري ترجمة الجمل إلى العربية... (' + (i+1) + '/' + segments.length + ')', ((i+1)/segments.length)*100);
-      renderTranscript();
-      await sleep(250);
-    }
-
-    setStatus('تم! شغّل الفيديو لمشاهدة الترجمة.', 100);
-    downloadBtn.style.display = 'inline-block';
-  } catch(err){
-    console.error(err);
-    setStatus('حدث خطأ: ' + err.message, undefined);
-  } finally {
-    runBtn.disabled = false;
-  }
-});
+const API='https://deepseek-voice-proxy.asilver638.workers.dev', TOKEN_KEY='jisr_auth_token', EXP_KEY='jisr_auth_exp';
+const $=id=>document.getElementById(id), gate=$('loginGate'), form=$('loginForm'), loginError=$('loginError');
+const dropzone=$('dropzone'), dropzoneText=$('dropzoneText'), fileInput=$('fileInput'), videoWrap=$('videoWrap'), videoEl=$('videoEl'), captionOverlay=$('captionOverlay');
+const runBtn=$('runBtn'), downloadBtn=$('downloadBtn'), statusPanel=$('statusPanel'), statusText=$('statusText'), statusPct=$('statusPct'), progressFill=$('progressFill'), transcriptEl=$('transcript');
+let token=localStorage.getItem(TOKEN_KEY)||'', expires=Number(localStorage.getItem(EXP_KEY)||0), currentFile=null, cues=[], objectUrl='';
+function setStatus(text,pct){statusPanel.classList.add('show');statusText.textContent=text;statusPct.textContent=Number.isFinite(pct)?Math.round(pct)+'%':'';if(Number.isFinite(pct))progressFill.style.width=Math.max(0,Math.min(100,pct))+'%';}
+function unlock(){gate.classList.add('hidden');}
+function relock(){token='';expires=0;localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(EXP_KEY);gate.classList.remove('hidden');}
+if(token&&expires>Date.now())unlock();else relock();
+form.addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;loginError.textContent='جارٍ التحقق…';try{const r=await fetch(API+'/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('passwordInput').value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'كلمة المرور غير صحيحة.');token=d.token;expires=Date.now()+d.expiresIn;localStorage.setItem(TOKEN_KEY,token);localStorage.setItem(EXP_KEY,String(expires));$('passwordInput').value='';loginError.textContent='';unlock();}catch(err){loginError.textContent=err.message||'تعذر الاتصال بالخادم.';}finally{btn.disabled=false;}});
+async function translateChunk(text){if(!text||!text.trim())return '';const r=await fetch(API+'/translate',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({text,targetLang:'ar'})});const d=await r.json();if(r.status===401){relock();throw new Error('انتهت صلاحية الدخول؛ أدخل كلمة المرور مجددًا.');}if(!r.ok)throw new Error(d.error||'تعذرت الترجمة عبر DeepSeek.');return d.translation||'';}
+fileInput.addEventListener('change',e=>{if(e.target.files&&e.target.files[0])loadFile(e.target.files[0]);});
+['dragover','dragenter'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.add('drag');}));['dragleave','drop'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.remove('drag');}));dropzone.addEventListener('drop',e=>{if(e.dataTransfer.files&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);});
+function loadFile(file){if(file.size>150*1024*1024){setStatus('حجم الملف يتجاوز الحد الأقصى 150 ميقابايت.',NaN);return;}currentFile=file;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);videoEl.src=objectUrl;videoWrap.classList.add('show');dropzoneText.textContent=file.name;runBtn.disabled=false;cues=[];transcriptEl.classList.remove('show');transcriptEl.replaceChildren();downloadBtn.style.display='none';}
+async function extractAudio16k(file){const arrayBuffer=await file.arrayBuffer(),Ctx=window.AudioContext||window.webkitAudioContext,decodeCtx=new Ctx();const audioBuffer=await decodeCtx.decodeAudioData(arrayBuffer);const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;const offlineCtx=new Offline(1,Math.ceil(audioBuffer.duration*16000),16000),source=offlineCtx.createBufferSource();source.buffer=audioBuffer;source.connect(offlineCtx.destination);source.start();const rendered=await offlineCtx.startRendering();await decodeCtx.close();return rendered.getChannelData(0);}
+function renderTranscript(){transcriptEl.replaceChildren();transcriptEl.classList.add('show');cues.forEach((c,i)=>{const row=document.createElement('div');row.className='cue';row.id='cue-'+i;const time=document.createElement('span');time.className='time';time.textContent=c.start.toFixed(1)+'s → '+c.end.toFixed(1)+'s';const ar=document.createElement('div');ar.className='ar';ar.textContent=c.ar||'…';const orig=document.createElement('div');orig.className='orig';orig.textContent=c.orig;row.append(time,ar,orig);row.addEventListener('click',()=>{videoEl.currentTime=c.start;videoEl.play();});transcriptEl.appendChild(row);});}
+videoEl.addEventListener('timeupdate',()=>{const t=videoEl.currentTime,cue=cues.find(c=>t>=c.start&&t<=c.end);captionOverlay.replaceChildren();if(cue&&cue.ar){const span=document.createElement('span');span.textContent=cue.ar;captionOverlay.appendChild(span);}document.querySelectorAll('.cue').forEach(el=>el.classList.remove('active'));if(cue){const el=$('cue-'+cues.indexOf(cue));if(el)el.classList.add('active');}});
+function toVTT(){const fmt=s=>{const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=(s%60).toFixed(3).padStart(6,'0');return h+':'+m+':'+sec;};return 'WEBVTT\n\n'+cues.map((c,i)=>(i+1)+'\n'+fmt(c.start)+' --> '+fmt(c.end)+'\n'+(c.ar||c.orig)+'\n').join('\n');}
+downloadBtn.addEventListener('click',()=>{const blob=new Blob([toVTT()],{type:'text/vtt'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jisr-arabic-subtitles.vtt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+function startTimer(label,pct){setStatus(label,pct);const start=Date.now(),id=setInterval(()=>setStatus(label+' — '+Math.floor((Date.now()-start)/1000)+' ثانية',pct),1000);return()=>clearInterval(id);}
+runBtn.addEventListener('click',async()=>{if(!currentFile)return;runBtn.disabled=true;downloadBtn.style.display='none';cues=[];try{setStatus('جاري تحميل نموذج Whisper (أول مرة فقط)…',0);const transcriber=await pipeline('automatic-speech-recognition','Xenova/whisper-tiny.en',{progress_callback:data=>{if(data.status==='progress'&&data.total)setStatus('تحميل النموذج: '+(data.file||''),(data.loaded/data.total)*100);}});let stop=startTimer('جاري استخراج الصوت محليًا',0),audioData;try{audioData=await extractAudio16k(currentFile);}finally{stop();}
+const chunkSeconds=20,sampleRate=16000,chunkSamples=chunkSeconds*sampleRate,totalSamples=audioData.length,numChunks=Math.max(1,Math.ceil(totalSamples/chunkSamples)),segments=[];
+for(let i=0;i<numChunks;i++){const startSample=i*chunkSamples,endSample=Math.min(startSample+chunkSamples,totalSamples),offset=startSample/sampleRate,label='جاري تفريغ الكلام (الجزء '+(i+1)+' من '+numChunks+')';stop=startTimer(label,(i/numChunks)*45);let output;try{output=await transcriber(audioData.subarray(startSample,endSample),{return_timestamps:true});}finally{stop();}const pieces=output.chunks&&output.chunks.length?output.chunks:[{text:output.text,timestamp:[0,(endSample-startSample)/sampleRate]}];pieces.forEach(p=>{const text=(p.text||'').trim();if(!text)return;const localStart=p.timestamp?.[0]??0,localEnd=p.timestamp?.[1]??localStart+4;segments.push({start:localStart+offset,end:localEnd+offset,text});});setStatus(label,45+((i+1)/numChunks)*35);}
+if(!segments.length)throw new Error('لم أجد كلامًا واضحًا في الفيديو.');
+for(let i=0;i<segments.length;i++){const seg=segments[i];setStatus('DeepSeek يترجم المقطع '+(i+1)+' من '+segments.length,80+((i/segments.length)*20));const ar=await translateChunk(seg.text);cues.push({start:seg.start,end:seg.end,orig:seg.text,ar});renderTranscript();}
+setStatus('تم التفريغ والترجمة. شغّل الفيديو لمشاهدة الترجمة.',100);downloadBtn.style.display='inline-block';
+}catch(err){console.error(err);setStatus('حدث خطأ: '+(err.message||'تعذر إكمال العملية.'),NaN);}finally{runBtn.disabled=false;}});
 </script>
-
 </body>
 </html>
